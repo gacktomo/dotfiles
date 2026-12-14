@@ -24,6 +24,7 @@
 "brew:gh" = "latest"
 "brew:awscli" = "latest"
 "brew:tree" = "latest"
+"brew:mole" = "latest"
 
 # nvim 関連
 "brew:neovim" = "latest"
