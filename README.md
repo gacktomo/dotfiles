@@ -51,6 +51,17 @@ lock から一括で復元するコマンドが無いので、`mise bootstrap` �
 lock を読み、`~/.claude/skills/` に無いスキルだけ `skills add` し直している。
 新マシンでは bootstrap だけで揃う。
 
+### Sill（iPhone/iPad から Mac を操作）
+
+[Sill](https://github.com/Saffsanity/sill) は Mac のウィンドウ/デスクトップを iPhone/iPad に映して操作するアプリ。
+Mac 側（sill）と Tailscale は `mise bootstrap` で入る。それ以外は手作業。
+
+1. Sill を起動し、Screen Recording / Accessibility / Local Network を許可
+2. iPhone に [Sill](https://apps.apple.com/app/id6816359860) と Tailscale を入れる
+3. 同じ Wi-Fi で Sill のペアリングコードを読んでペアリング
+4. 外出先から使うとき: Mac と iPhone の Tailscale に同じアカウントでログインし、Sill の Remote Access を ON
+   （Mac がスリープしないよう、使う間は「ディスプレイがオフのときに自動でスリープさせない」を ON にしておく）
+
 ### mise.toml でカバーしていないもの
 
 初回は手で実行する。

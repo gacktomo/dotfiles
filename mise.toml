@@ -55,6 +55,8 @@
 "brew-cask:claude-code" = { os = "macos" }
 "brew-cask:cmux" = { os = "macos" }
 "brew-cask:amical" = { os = "macos" }
+"brew-cask:tailscale-app" = { os = "macos" } # sill の外出先接続用。pkg なので初回 sudo を聞かれる
+# sill も post-packages フックで入れる: 独自 tap で、Homebrew 6+ は cask の trust が要るため
 
 [settings]
 # dotfile_groups の root はここからの相対。既定は ~/.dotfiles なので本リポジトリを指す
@@ -135,6 +137,7 @@ login_shell = "fish"
 [bootstrap.hooks]
 post-packages = [
   "[ \"$(uname)\" != Darwin ] || brew list --cask aerospace >/dev/null 2>&1 || brew install --cask nikitabobko/tap/aerospace",
+  "[ \"$(uname)\" != Darwin ] || brew list --cask sill >/dev/null 2>&1 || brew install --cask saffsanity/sill/sill",
 ]
 
 # CapsLock <-> Control (hidutil は mise の管理対象外)
