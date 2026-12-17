@@ -27,7 +27,9 @@ set -x ANDROID_HOME $HOME/Library/Android/sdk
 set -x PNPM_HOME "$HOME/Library/pnpm"
 
 # brew
-# eval (/opt/homebrew/bin/brew shellenv)
+if test -x /opt/homebrew/bin/brew
+    /opt/homebrew/bin/brew shellenv fish | source
+end
 
 # Set default editor
 set -x EDITOR /usr/bin/vim
